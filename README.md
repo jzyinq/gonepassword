@@ -73,10 +73,9 @@ make tests   # run the tests
 make fixer   # run golangci-lint
 ```
 
-## Releasing
+## Changelog
 
-Tag the commit on `master` and push the tag: `git tag v1.2.3 && git push origin v1.2.3`. The release workflow runs the
-tests and publishes a [GitHub Release](https://github.com/jzyinq/gonepassword/releases) with generated notes.
+See the [releases](https://github.com/jzyinq/gonepassword/releases).
 
 ## License
 
