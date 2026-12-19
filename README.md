@@ -4,10 +4,12 @@ This project provides a wrapper around
 the [1Password](https://1password.com) [CLI client](https://developer.1password.com/docs/cli/) to fetch secrets from
 1password vaults.
 
-Unlike official [connect-sdk-go](https://github.com/1Password/connect-sdk-go) it utilize 1password cli client either
+Part of [inq.pm](https://inq.pm).
+
+Unlike official [connect-sdk-go](https://github.com/1Password/connect-sdk-go) it uses the 1password cli client either
 through
 [1password native app](https://1password.com/downloads/)
-or `SERVICE_ACCOUNT_TOKEN` ([source](https://developer.1password.com/docs/service-accounts/use-with-1password-cli).))
+or `SERVICE_ACCOUNT_TOKEN` ([source](https://developer.1password.com/docs/service-accounts/use-with-1password-cli)).
 
 ## Getting Started
 
@@ -25,10 +27,10 @@ In native app settings you have to make some changes:
 
 ### Installing
 
-Clone the repository:
+Add it to your Go module:
 
 ```bash
-go get -v -u github.com/jzyinq/gonepassword
+go get github.com/jzyinq/gonepassword
 ```
 
 ## Usage
@@ -64,14 +66,18 @@ func main() {
 }
 ```
 
-## Running the tests
-
-To run the tests, use the following command:
+## Development
 
 ```bash
-make tests
+make tests   # run the tests
+make fixer   # run golangci-lint
 ```
+
+## Releasing
+
+Tag the commit on `master` and push the tag: `git tag v1.2.3 && git push origin v1.2.3`. The release workflow runs the
+tests and publishes a [GitHub Release](https://github.com/jzyinq/gonepassword/releases) with generated notes.
 
 ## License
 
-This project is licensed under the MIT License - see the [LICENSE.md](LICENSE.md) file for details
+This project is licensed under the MIT License, see [LICENSE.md](LICENSE.md).
